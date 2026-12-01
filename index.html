@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Escolar</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>Biblioteca</h2>
+    <p>Sistema de gestión escolar</p>
+
+    <hr>
+
+    <a href="#inicio">Inicio</a>
+    <a href="#libros">Libros</a>
+
+    <div class="conexion">
+        MongoDB Atlas
+        <small>Base de datos en la nube</small>
+    </div>
+</aside>
+
+<main class="contenido">
+
+    <section id="inicio">
+        <h1>Panel de administración</h1>
+        <p class="text-secondary">
+            Sistema de Biblioteca Escolar
+        </p>
+
+        <div class="estadisticas">
+            <div class="tarjeta">
+                <p>Libros registrados</p>
+                <h2 id="totalLibros">0</h2>
+            </div>
+
+            <div class="tarjeta">
+                <p>Usuarios registrados</p>
+                <h2 id="totalUsuarios">0</h2>
+            </div>
+
+            <div class="tarjeta">
+                <p>Préstamos activos</p>
+                <h2 id="totalPrestamos">0</h2>
+            </div>
+        </div>
+    </section>
+
+    <div id="mensaje"></div>
+
+    <section id="libros" class="panel">
+
+        <h2>Gestión de libros</h2>
+        <p class="text-secondary">
+            Registra y administra el catálogo.
+        </p>
+
+        <form id="formLibro">
+
+            <input type="hidden" id="libroId">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label>Título</label>
+                    <input id="titulo" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Autor</label>
+                    <input id="autor" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Categoría</label>
+                    <input id="categoria" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label>ISBN</label>
+                    <input id="isbn" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label>Año de publicación</label>
+                    <input type="number" id="anio_publicacion"
+                           class="form-control" min="1" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Ejemplares disponibles</label>
+                    <input type="number" id="ejemplares_disponibles"
+                           class="form-control" min="0" value="1" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-success mt-3">
+                Guardar libro
+            </button>
+
+            <button type="button" id="cancelar"
+                    class="btn btn-secondary mt-3">
+                Cancelar
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Catálogo de libros</h2>
+
+        <input id="buscador" class="form-control my-3"
+               placeholder="Buscar por título o autor...">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Categoría</th>
+                        <th>ISBN</th>
+                        <th>Año</th>
+                        <th>Disponibles</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaLibros"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Biblioteca Escolar | UTCAM | 2026
+    </footer>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
